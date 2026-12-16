@@ -1,0 +1,31 @@
+{
+  "name": "@neevets/moodle-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server for Moodle courses, assignments and quizzes",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "repository": "github:neevets/moodle-mcp",
+  "bin": {
+    "moodle-mcp": "build/index.js",
+    "moodle-mcp-server": "build/index.js"
+  },
+  "files": ["build"],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "check": "biome check src tests",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9.3"
+  }
+}
